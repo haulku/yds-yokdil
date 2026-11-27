@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+:root {
+  --bg: #0b1020;
+  --surface: #121a30;
+  --surface-2: #18223c;
+  --border: #253154;
+  --text: #e7ecf7;
+  --muted: #9aa8c7;
+  --accent: #5b8cff;
+  --accent-soft: #1e2a4d;
+  --ok: #3ecf8e;
+  --ok-soft: #10301f;
+  --bad: #ff6b6b;
+  --bad-soft: #3a1618;
+  --warn: #ffb648;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Açıklama metinlerindeki mini-markdown çıktısı */
+.prose-mini p {
+  margin: 0 0 0.6rem;
+  line-height: 1.65;
+}
+.prose-mini p:last-child {
+  margin-bottom: 0;
+}
+.prose-mini strong {
+  color: #fff;
+  font-weight: 600;
+}
+.prose-mini code {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.08em 0.35em;
+  font-family: 'Cascadia Mono', 'Consolas', monospace;
+  font-size: 0.88em;
+  color: #cfe0ff;
+}
+.prose-mini table {
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+  font-size: 0.88em;
+  width: 100%;
+}
+.prose-mini th,
+.prose-mini td {
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.55rem;
+  text-align: left;
+}
+.prose-mini th {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+/* Soru metinlerindeki cloze boşlukları */
+.passage-text {
+  line-height: 1.95;
+  white-space: pre-wrap;
+}

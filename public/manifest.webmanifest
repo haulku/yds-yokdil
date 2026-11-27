@@ -1,0 +1,28 @@
+{
+  "name": "YDS / YÖKDİL Çalışma Uygulaması",
+  "short_name": "YDS Çalış",
+  "description": "ÖSYM sınav yapısına göre açıklamalı soru çözümleri, adaptif pratik ve kişiselleştirilmiş çalışma planı.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
