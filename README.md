@@ -4,6 +4,10 @@
 uygulaması: sınav analizi, kişiselleştirilmiş eğitim planı, her soru için tam açıklamalı çözüm ve
 yanlış yapılan konudan otomatik takviye sorusu.
 
+**Yayındaki adres: <https://haulku.github.io/yds-yokdil/>** — telefonda açıp *Ana ekrana ekle*
+derseniz uygulama simgesiyle, tam ekran ve çevrimdışı çalışır. `main` dalına her gönderimde
+GitHub Actions yeniden derleyip yayınlar.
+
 ---
 
 ## Hızlı başlangıç
