@@ -11,6 +11,7 @@ export function Topics() {
   const attempts = useStore((s) => s.attempts);
   const startSession = useStore((s) => s.startSession);
   const allQuestions = useStore((s) => s.allQuestions);
+  const profile = useStore((s) => s.profile);
 
   const pool = useMemo(() => allQuestions(), [allQuestions]);
   const [open, setOpen] = useState<string | null>(null);
@@ -18,7 +19,11 @@ export function Topics() {
   const roots = TOPICS.filter((t) => !t.parentId);
 
   function practice(topicId: string) {
-    const qs = selectQuestions(pool, mastery, attempts, { count: 10, topicIds: [topicId] });
+    const qs = selectQuestions(pool, mastery, attempts, {
+      count: 10,
+      topicIds: [topicId],
+      preferFields: profile.field === 'genel' ? undefined : [profile.field],
+    });
     if (qs.length) startSession('targeted', qs.map((q) => q.id));
     else alert('Bu konudan henüz soru yok.');
   }

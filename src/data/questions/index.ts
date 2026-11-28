@@ -5,6 +5,7 @@ import { CLOZE_PASSAGES, CLOZE_QUESTIONS } from './cloze';
 import { SENTENCE_COMPLETION_QUESTIONS } from './sentenceCompletion';
 import { TRANSLATION_QUESTIONS } from './translation';
 import { READING_PASSAGES, READING_QUESTIONS } from './reading';
+import { READING_FEN_PASSAGES, READING_FEN_QUESTIONS } from './readingFen';
 import { DIALOGUE_QUESTIONS } from './dialogue';
 import { RESTATEMENT_QUESTIONS } from './restatement';
 import { PARAGRAPH_COMPLETION_QUESTIONS } from './paragraphCompletion';
@@ -18,13 +19,14 @@ export const QUESTIONS: Question[] = [
   ...SENTENCE_COMPLETION_QUESTIONS,
   ...TRANSLATION_QUESTIONS,
   ...READING_QUESTIONS,
+  ...READING_FEN_QUESTIONS,
   ...DIALOGUE_QUESTIONS,
   ...RESTATEMENT_QUESTIONS,
   ...PARAGRAPH_COMPLETION_QUESTIONS,
   ...IRRELEVANT_SENTENCE_QUESTIONS,
 ].map((q) => ({ ...q, source: q.source ?? ('original' as const) }));
 
-export const PASSAGES: Passage[] = [...CLOZE_PASSAGES, ...READING_PASSAGES];
+export const PASSAGES: Passage[] = [...CLOZE_PASSAGES, ...READING_PASSAGES, ...READING_FEN_PASSAGES];
 
 export const QUESTION_BY_ID = new Map(QUESTIONS.map((q) => [q.id, q]));
 export const PASSAGE_BY_ID = new Map(PASSAGES.map((p) => [p.id, p]));

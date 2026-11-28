@@ -8,6 +8,13 @@ import { bankSummary } from '../data/questions';
 import { masteryPercent } from '../engine/mastery';
 import { Badge, Button, Card, Empty, Meter, SectionTitle } from '../components/ui';
 
+const FIELD_LABEL: Record<string, string> = {
+  fen: 'Fen Bilimleri',
+  saglik: 'Sağlık Bilimleri',
+  sosyal: 'Sosyal Bilimler',
+  genel: 'Genel / karma',
+};
+
 export function Study() {
   const startSession = useStore((s) => s.startSession);
   const attempts = useStore((s) => s.attempts);
@@ -19,6 +26,9 @@ export function Study() {
   const pool = useMemo(() => allQuestions(), [allQuestions]);
   const counts = useMemo(() => bankSummary(pool), [pool]);
 
+  // Profildeki alan 'genel' değilse o alanın parçaları öne çıkarılır.
+  const preferFields = profile.field === 'genel' ? undefined : [profile.field];
+
   const [count, setCount] = useState(20);
   const [selectedTypes, setSelectedTypes] = useState<QuestionType[]>([]);
   const [selectedTopic, setSelectedTopic] = useState<string>('');
@@ -27,6 +37,7 @@ export function Study() {
     const qs = selectQuestions(pool, mastery, attempts, {
       count,
       types: selectedTypes.length ? selectedTypes : undefined,
+      preferFields,
     });
     if (qs.length) startSession('practice', qs.map((q) => q.id));
     else alert('Bu seçimle uygun soru bulunamadı. Filtreleri genişletin.');
@@ -37,13 +48,14 @@ export function Study() {
     const qs = selectQuestions(pool, mastery, attempts, {
       count,
       topicIds: [selectedTopic],
+      preferFields,
     });
     if (qs.length) startSession('targeted', qs.map((q) => q.id));
     else alert('Bu konudan soru bulunamadı.');
   }
 
   function startExam() {
-    const { questions, shortfall } = buildMockExam(pool, attempts);
+    const { questions, shortfall } = buildMockExam(pool, attempts, preferFields);
     if (questions.length === 0) return;
     if (shortfall.length > 0) {
       const lines = shortfall.map((s) => `• ${s.label}: ${s.missing} soru eksik`).join('\n');
@@ -91,6 +103,14 @@ export function Study() {
         <SectionTitle hint="Zayıf olduğunuz ve sınavda ağırlığı yüksek konulardan otomatik seçim yapar. Yanlış yaparsanız aynı konudan takviye sorusu önerir.">
           Adaptif pratik
         </SectionTitle>
+
+        {preferFields && (
+          <div className="mb-3 text-xs" style={{ color: 'var(--muted)' }}>
+            Profiliniz <strong style={{ color: '#bcd0ff' }}>{FIELD_LABEL[profile.field]}</strong>{' '}
+            olduğu için okuma ve cloze parçalarında bu alandaki metinler öne çıkarılıyor. Panel
+            sekmesinden değiştirebilirsiniz.
+          </div>
+        )}
 
         <div className="mb-4">
           <div className="mb-2 text-xs" style={{ color: 'var(--muted)' }}>

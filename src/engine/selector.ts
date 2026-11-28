@@ -1,5 +1,6 @@
-import type { AttemptRecord, Question, QuestionType, TopicMastery } from '../types';
+import type { AttemptRecord, Passage, Question, QuestionType, TopicMastery } from '../types';
 import { TYPE_WEIGHT, BLUEPRINT } from '../data/examBlueprint';
+import { PASSAGE_BY_ID } from '../data/questions';
 import { isDue, weakness } from './mastery';
 
 /**
@@ -16,12 +17,30 @@ import { isDue, weakness } from './mastery';
  * - **tazelik**: yakınlarda çözülen soru tekrar gelmez
  */
 
+export type PassageField = NonNullable<Passage['field']>;
+
+/** Sorunun bağlı olduğu parçanın alanı (parçasız sorularda undefined). */
+function fieldOf(q: Question): PassageField | undefined {
+  return q.passageId ? PASSAGE_BY_ID.get(q.passageId)?.field : undefined;
+}
+
+/** Alan tercihi uyuyorsa puanı yükseltir; parçasız sorular etkilenmez. */
+function fieldFit(q: Question, prefer?: PassageField[]): number {
+  if (!prefer?.length) return 1;
+  const f = fieldOf(q);
+  if (!f) return 1;
+  if (prefer.includes(f)) return 1.7;
+  return f === 'genel' ? 1 : 0.7;
+}
+
 export interface SelectOptions {
   count: number;
   /** Yalnızca bu tiplerden seç. */
   types?: QuestionType[];
   /** Yalnızca bu konulardan seç. */
   topicIds?: string[];
+  /** Bu alanlardaki okuma/cloze parçaları öne çıkarılır (YÖKDİL alan tercihi). */
+  preferFields?: PassageField[];
   /** Aynı oturumda tekrar sorulmasın. */
   excludeIds?: Set<string>;
   now?: number;
@@ -99,7 +118,10 @@ export function selectQuestions(
     // Küçük rastgelelik: aynı sıra tekrar etmesin.
     const jitter = 0.85 + Math.random() * 0.3;
 
-    return { q, score: w * typeW * due * diffFit * freshness * jitter };
+    // 6. Alan uyumu: fen adayına fen parçası, sağlık adayına sağlık parçası.
+    const fieldW = fieldFit(q, opts.preferFields);
+
+    return { q, score: w * typeW * due * diffFit * freshness * fieldW * jitter };
   });
 
   scored.sort((a, b) => b.score - a.score);
@@ -209,7 +231,11 @@ export interface MockExamBuild {
   shortfall: { label: string; missing: number }[];
 }
 
-export function buildMockExam(pool: Question[], attempts: AttemptRecord[]): MockExamBuild {
+export function buildMockExam(
+  pool: Question[],
+  attempts: AttemptRecord[],
+  preferFields?: PassageField[],
+): MockExamBuild {
   const used = new Set<string>();
   const questions: Question[] = [];
   const shortfall: MockExamBuild['shortfall'] = [];
@@ -222,8 +248,11 @@ export function buildMockExam(pool: Question[], attempts: AttemptRecord[]): Mock
 
     let avail = pool.filter((q) => typeSet.has(q.type) && !used.has(q.id));
 
-    // En az görülmüş sorular önce.
+    // Önce alan tercihi, sonra en az görülmüş sorular.
     avail = avail.sort((a, b) => {
+      const fa = fieldFit(a, preferFields);
+      const fb = fieldFit(b, preferFields);
+      if (fa !== fb) return fb - fa;
       const la = last.get(a.id)?.at ?? 0;
       const lb = last.get(b.id)?.at ?? 0;
       if (la !== lb) return la - lb;

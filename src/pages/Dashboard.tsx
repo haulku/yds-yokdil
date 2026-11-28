@@ -31,7 +31,10 @@ export function Dashboard({ onNavigate }: { onNavigate: (t: 'calis' | 'plan' | '
   }
 
   function startDaily() {
-    const qs = selectQuestions(pool, mastery, attempts, { count: profile.dailyGoal });
+    const qs = selectQuestions(pool, mastery, attempts, {
+      count: profile.dailyGoal,
+      preferFields: profile.field === 'genel' ? undefined : [profile.field],
+    });
     if (qs.length > 0) startSession('practice', qs.map((q) => q.id));
   }
 

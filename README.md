@@ -144,7 +144,8 @@ tek doğru cevap sizi %100 yapmaz.
 
 | | |
 | --- | --- |
-| Toplam | **123 özgün soru**, 8 okuma/cloze parçası, 25 konu |
+| Toplam | **139 özgün soru**, 12 okuma/cloze parçası, 25 konu |
+| Alan dağılımı | Okuma parçalarının 5'i fen, 2'si sağlık, 2'si sosyal; profilde seçtiğiniz alanın parçaları seçimde öne çıkarılır |
 | Kapsam | 11 soru tipinin hepsi; her bölümde en az bir tam deneme kadar soru |
 
 ÖSYM her sınavın yalnızca **%10'unu** kamuya açar ve kitapçıkların üzerinde çoğaltma ve yayma
