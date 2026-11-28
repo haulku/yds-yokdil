@@ -69,7 +69,9 @@ export function SessionRunner({ onFinish }: { onFinish: (s: SessionSummary) => v
       if (!active || !question) return;
       const key = ev.key.toUpperCase();
       if (['A', 'B', 'C', 'D', 'E'].includes(key)) {
-        if (active.answers[question.id] === undefined) {
+        // Sınav ve tanı testinde çözüm açılmadığı için şık değiştirilebilir.
+        const changeable = active.mode === 'exam' || active.mode === 'diagnostic';
+        if (active.answers[question.id] === undefined || changeable) {
           handleAnswer(key as Choice);
         }
       } else if (ev.key === 'ArrowRight') next();
@@ -177,7 +179,14 @@ export function SessionRunner({ onFinish }: { onFinish: (s: SessionSummary) => v
         revealed={active.revealed}
         onAnswer={handleAnswer}
         hideExplanation={isMeasured}
+        canChange={isMeasured}
       />
+
+      {isMeasured && answered && (
+        <div className="mt-2 text-xs" style={{ color: 'var(--muted)' }}>
+          Başka bir şıkka dokunarak cevabınızı değiştirebilirsiniz. Çözümler oturum sonunda açılır.
+        </div>
+      )}
 
       {/* Yanlış cevaptan sonra takviye önerisi */}
       {followUpEmpty.has(question.id) && (

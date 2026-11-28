@@ -113,10 +113,16 @@ export const useStore = create<StoreState>()(
       answer: (questionId, choice, seconds) => {
         const { active, mastery, attempts } = get();
         if (!active) return;
-        if (active.answers[questionId] !== undefined) return; // tek kez kaydet
 
         const q = get().questionById().get(questionId);
         if (!q) return;
+
+        const previous = active.answers[questionId];
+        const already = previous !== undefined;
+        // Çözüm açılan modlarda cevap kilitlenir; sınav ve tanı testinde
+        // optik formdaki gibi şık değiştirilebilir.
+        const changeable = active.mode === 'exam' || active.mode === 'diagnostic';
+        if (already && (!changeable || previous === choice)) return;
 
         const correct = choice === q.answer;
         const record: AttemptRecord = {
@@ -127,6 +133,24 @@ export const useStore = create<StoreState>()(
           at: Date.now(),
           mode: active.mode,
         };
+
+        if (already) {
+          // Bu oturumdaki eski kaydın yerine geçsin, istatistikler şişmesin.
+          const kept = attempts.filter(
+            (a) => !(a.questionId === questionId && a.at >= active.startedAt),
+          );
+          const nextAttempts = [...kept, record];
+          set({
+            attempts: nextAttempts,
+            mastery: rebuildMastery(nextAttempts, get().questionById()),
+            active: {
+              ...active,
+              answers: { ...active.answers, [questionId]: choice },
+              times: { ...active.times, [questionId]: record.seconds },
+            },
+          });
+          return;
+        }
 
         set({
           attempts: [...attempts, record],

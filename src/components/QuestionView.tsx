@@ -80,6 +80,7 @@ export function QuestionView({
   revealed,
   onAnswer,
   hideExplanation,
+  canChange,
 }: {
   question: Question;
   index: number;
@@ -89,8 +90,11 @@ export function QuestionView({
   onAnswer: (c: Choice) => void;
   /** Deneme sınavı modunda çözüm gösterilmez. */
   hideExplanation?: boolean;
+  /** Çözüm henüz açılmadıysa (sınav/tanı) işaretlenen şık değiştirilebilir. */
+  canChange?: boolean;
 }) {
   const answered = given !== undefined;
+  const locked = answered && !canChange;
   const isCorrect = answered && given === question.answer;
 
   return (
@@ -154,13 +158,13 @@ export function QuestionView({
           return (
             <button
               key={opt.id}
-              onClick={() => !answered && onAnswer(opt.id)}
-              disabled={answered}
+              onClick={() => !locked && onAnswer(opt.id)}
+              disabled={locked}
               className="flex w-full items-start gap-3 rounded-lg border p-3 text-left transition-colors"
               style={{
                 background: bg,
                 borderColor: border,
-                cursor: answered ? 'default' : 'pointer',
+                cursor: locked ? 'default' : 'pointer',
               }}
             >
               <span
