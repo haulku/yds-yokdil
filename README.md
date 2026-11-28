@@ -4,10 +4,9 @@
 uygulaması: sınav analizi, kişiselleştirilmiş eğitim planı, her soru için tam açıklamalı çözüm ve
 yanlış yapılan konudan otomatik takviye sorusu.
 
-> **Yayın durumu:** uygulama şu an internette yayında değil. Depo gizliye alındığı için GitHub
-> Pages kapandı ve `.github/workflows/deploy.yml` devre dışı bırakıldı. Yeniden yayınlamak için
-> depoyu herkese açık yapıp Pages'i Actions kaynağıyla açmak ve iş akışını etkinleştirmek
-> yeterlidir; adres yine `https://haulku.github.io/yds-yokdil/` olur.
+**Yayındaki adres: <https://haulku.github.io/yds-yokdil/>** — telefonda açıp *Ana ekrana ekle*
+derseniz uygulama simgesiyle, tam ekran ve çevrimdışı çalışır. `main` dalına her gönderimde
+GitHub Actions yeniden derleyip yayınlar.
 
 ---
 
