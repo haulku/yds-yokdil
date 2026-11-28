@@ -320,6 +320,13 @@ export const TOPICS: Topic[] = [
       'Bağ kurucular: bağlaçlar, zamirler (`this`, `such`, `these`), sözcük tekrarı ve eşanlamlılar.',
       'Paragraf tamamlamada boşluktan SONRAKİ cümle en güçlü ipucudur: `However` varsa boşluk zıt yönde bitmelidir.',
       'Bozan cümlede ölçüt KONU değil TEZDİR. Aynı konudan bahsedip tezi desteklemeyen cümle cevaptır.',
+      '**Bozan cümle — 5 adımlı yöntem.** (1) Yalnızca I. cümleyi okuyun ve paragrafın CEVAPLADIĞI SORUYU bir cümleyle yazın: "X nasıl çalışır?", "X neden olur?", "X ne sonuç doğurur?"',
+      '(2) II–V’i tek tek okurken her birine bir etiket verin: mekanizma / kanıt / örnek / karşılaştırma / sonuç / tarihçe / etki / öneri. Etiketi “tarihçe”, “etki”, “öneri”, “hukuk-siyaset” olan cümle güçlü adaydır.',
+      '(3) Zamir ve gönderme zincirini izleyin: `this transfer`, `such a process`, `these two mechanisms`, `the missing water`. Her gönderme bir öncesini arar; zinciri koparan cümleyi işaretleyin.',
+      '(4) Adayı çıkarıp paragrafı yeniden okuyun. Hiçbir şey eksilmiyorsa cevap odur. Eksiliyorsa (bir zamirin göndergesi, bir sayımın ayağı, bir sonucun öncülü kayboluyorsa) o cümle gereklidir.',
+      '(5) Son kontrol: `therefore` ya da `as a result` ile başlayan cümleye öncül vermeyen hiçbir cümle paragrafa ait değildir.',
+      '**Dört klasik tuzak:** (a) TARİHÇE — “ilk kez … tarafından tanımlandı”, “adını … dan alır”; (b) ETKİ/LOJİSTİK — mekanizma anlatılırken ekonomik, siyasi ya da dağıtım sonucu; (c) GENEL BİLGİ — doğru ama paragrafa hiçbir şey eklemeyen ansiklopedik cümle; (d) AYNI KONU, FARKLI TEZ — en zoru: konuyla gerçekten ilgili, ama paragrafın sorduğu sorudan başka bir soruyu yanıtlar.',
+      'Cevap dağılımı konusunda sezginize güvenmeyin: bozan cümle en sık II ve III sırasında, yani paragrafın ORTASINDA gizlenir. I neredeyse hiç cevap olmaz, çünkü tezi o kurar.',
     ],
   },
   {

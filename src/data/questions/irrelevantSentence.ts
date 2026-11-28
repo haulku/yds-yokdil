@@ -293,4 +293,225 @@ export const IRRELEVANT_SENTENCE_QUESTIONS: Question[] = [
       tip: 'Paragrafın konusu ile sorunu/tehditleri farklı şeylerdir. "Nasıl çalışıyor?" anlatan bir paragrafta "ne tehdit ediyor?" cümlesi bozandır.',
     },
   },
+  {
+    id: 'irr-009',
+    type: 'irrelevant-sentence',
+    topicIds: ['sk.coherence'],
+    difficulty: 2,
+    targetSeconds: 80,
+    stem: `**(I)** Tardigrades survive conditions that would kill almost any other animal, including temperatures near absolute zero and the vacuum of space. **(II)** They were first described in 1773 by a German pastor, who called them "little water bears" because of the way they walk. **(III)** Their trick is to expel almost all the water from their bodies and enter a dormant state in which metabolism effectively stops. **(IV)** In this state they produce a sugar and a set of proteins that replace the missing water and hold their cell structures in place. **(V)** Once water returns, the process reverses within hours and the animal resumes feeding as though nothing had happened.`,
+    options: [
+      { id: 'A', text: 'I' },
+      { id: 'B', text: 'II' },
+      { id: 'C', text: 'III' },
+      { id: 'D', text: 'IV' },
+      { id: 'E', text: 'V' },
+    ],
+    answer: 'B',
+    explanation: {
+      strategy:
+        'Tez (I): **tardigradlar olağanüstü koşullarda nasıl hayatta kalıyor?** Katkıları etiketleyin:\n• II → ilk kez kim, ne zaman tanımladı, adı nereden geliyor (tarihçe/adlandırma)\n• III → mekanizma: suyu atıp metabolizmayı durdurma\n• IV → mekanizmanın molekülü: şeker ve proteinler\n• V → sürecin geri dönüşü',
+      why:
+        '**II** bozan cümledir. Keşif tarihi ve "su ayıcığı" adının nereden geldiği TARİHSEL/ADLANDIRMA bilgisidir; hayatta kalma mekanizmasına hiçbir şey eklemez. III-IV-V birbirine kenetlidir: III süreci başlatır ("expel almost all the water"), IV "the missing water" diyerek III\'e gönderir, V "Once water returns" ile süreci kapatır.',
+      distractors: {
+        A: 'I tezi kurar: hangi koşullarda hayatta kaldıklarını söyler. Giriş cümlesi bu soru tipinde neredeyse hiç cevap olmaz.',
+        C: 'III mekanizmanın özüdür; onsuz IV\'teki "the missing water" ifadesinin dayanağı kalmaz.',
+        D: 'IV mekanizmayı molekül düzeyine indirir ve III\'ü tamamlar.',
+        E: 'V döngüyü kapatır: su geri gelince süreç tersine döner. Mekanizma anlatısının doğal sonudur.',
+      },
+      rule:
+        '**Tarihçe tuzağı:** "ilk kez … tarafından tanımlandı", "adını … dan alır", "ilk kez 18. yüzyılda" gibi cümleler, paragrafın tezi MEKANİZMA ya da SÜREÇ ise neredeyse her zaman bozan cümledir.',
+      vocab: [
+        { term: 'dormant', meaning: 'uyku hâlinde, durağan' },
+        { term: 'expel', meaning: 'dışarı atmak' },
+        { term: 'resume', meaning: 'yeniden başlamak' },
+      ],
+      tip: 'Cevabın IV ya da V olmasını beklemeyin. Bozan cümle çoğu zaman II veya III sırasında, yani paragrafın ortasında gizlenir.',
+    },
+  },
+
+  {
+    id: 'irr-010',
+    type: 'irrelevant-sentence',
+    topicIds: ['sk.coherence'],
+    difficulty: 3,
+    targetSeconds: 85,
+    stem: `**(I)** Large volcanic eruptions often generate lightning inside the ash plume rising above the crater. **(II)** As fragments of rock and ash collide and break apart, they strip electrons from one another and build up opposing charges. **(III)** The 2010 eruption in Iceland closed much of European airspace for almost a week and stranded millions of travellers. **(IV)** When the separation of charge becomes large enough, the plume discharges in the same way a thundercloud does. **(V)** Because the flashes can be detected from hundreds of kilometres away, they now help monitoring stations confirm an eruption at night or in bad weather.`,
+    options: [
+      { id: 'A', text: 'I' },
+      { id: 'B', text: 'II' },
+      { id: 'C', text: 'III' },
+      { id: 'D', text: 'IV' },
+      { id: 'E', text: 'V' },
+    ],
+    answer: 'C',
+    explanation: {
+      strategy:
+        'Tez (I): **volkanik sütunun içinde şimşek oluşur.** Katkılar:\n• II → yük ayrışmasının nedeni (çarpışan parçacıklar)\n• III → 2010 İzlanda patlamasının HAVACILIĞA etkisi (???)\n• IV → boşalma anı: şimşek böyle çakar\n• V → bu şimşeklerin izleme için yararı',
+      why:
+        '**III** bozan cümledir. Hava sahasının kapanması ve mahsur kalan yolcular, patlamanın EKONOMİK/LOJİSTİK sonucudur; paragrafın anlattığı yük ayrışması → boşalma mekanizmasına katkı yapmaz. Üstelik II ile IV arasına girerek nedeni sonucundan koparır: II "build up opposing charges" der, IV "When the separation of charge becomes large enough" diyerek doğrudan ona bağlanır.',
+      distractors: {
+        A: 'I tezi kurar ve olguyu tanıtır.',
+        B: 'II mekanizmanın ilk adımıdır: yük nasıl ayrışır.',
+        D: 'IV mekanizmanın ikinci adımıdır ve II\'deki yük birikimine "the separation of charge" ile gönderme yapar. II ile IV ayrılmaz bir çifttir.',
+        E: 'V mekanizmanın pratik sonucunu verir: şimşek, patlamayı doğrulamakta kullanılır. Tezle bağı doğrudandır.',
+      },
+      rule:
+        '**Araya giren cümle testi:** Birbirine gönderme yapan iki cümlenin (II → IV) arasına giren cümle güçlü bir bozan adayıdır. "the separation of charge" ifadesi, hemen öncesinde yük birikiminin anlatılmasını bekler.',
+      vocab: [
+        { term: 'plume', meaning: '(duman/kül) sütunu' },
+        { term: 'strip electrons', meaning: 'elektron koparmak' },
+        { term: 'discharge', meaning: 'boşalmak, deşarj olmak' },
+      ],
+      tip: 'Ünlü bir olay, tarih ya da sayı içeren cümle ilgi çekicidir ama paragrafın tezini taşımıyorsa bozandır. "Çarpıcı" ile "ilgili" aynı şey değildir.',
+    },
+  },
+
+  {
+    id: 'irr-011',
+    type: 'irrelevant-sentence',
+    topicIds: ['sk.coherence'],
+    difficulty: 3,
+    targetSeconds: 85,
+    stem: `**(I)** A city is typically several degrees warmer than the countryside around it, an effect known as the urban heat island. **(II)** The population of many such cities has more than doubled since 1980, mostly through migration from rural areas. **(III)** Asphalt and concrete absorb far more solar radiation during the day than vegetation does, and release it slowly after sunset. **(IV)** Tall buildings make matters worse by trapping that radiation between their surfaces instead of letting it escape upwards. **(V)** Measurements show the difference is largest not at noon but in the hours after dark, which is exactly what these two mechanisms predict.`,
+    options: [
+      { id: 'A', text: 'I' },
+      { id: 'B', text: 'II' },
+      { id: 'C', text: 'III' },
+      { id: 'D', text: 'IV' },
+      { id: 'E', text: 'V' },
+    ],
+    answer: 'B',
+    explanation: {
+      strategy:
+        'Tez (I): **şehirler kırsaldan neden daha sıcaktır — kentsel ısı adası.** Katkılar:\n• II → nüfus artışı ve göç (demografi)\n• III → birinci mekanizma: malzemelerin ısı tutması\n• IV → ikinci mekanizma: binaların ısıyı hapsetmesi\n• V → ölçüm, iki mekanizmayı doğruluyor',
+      why:
+        '**II** bozan cümledir. Nüfusun ikiye katlanması DEMOGRAFİK bir bilgidir; sıcaklık farkının fiziksel nedenini açıklamaz. Kanıtı V\'te: "exactly what **these two mechanisms** predict" — paragrafta tam olarak iki mekanizma sayılmalıdır (III ve IV). II bir mekanizma değildir, sayıya dahil olmaz.',
+      distractors: {
+        A: 'I hem olguyu hem terimi ("urban heat island") tanıtır; tez cümlesidir.',
+        C: 'III birinci mekanizmadır ve V\'teki "two mechanisms" ifadesinin ilk ayağıdır.',
+        D: 'IV ikinci mekanizmadır ("makes matters worse" ile III\'e eklenir) ve V\'in ikinci ayağıdır.',
+        E: 'V ölçümle teze dönerek paragrafı kapatır; III ve IV\'ü birlikte özetler.',
+      },
+      rule:
+        '**Sayı testi:** Paragrafın sonunda "these two reasons / both factors / all three" gibi bir sayım varsa, geri dönüp o sayıda unsur bulun. Sayıya girmeyen cümle bozandır.',
+      vocab: [
+        { term: 'absorb', meaning: 'soğurmak, emmek' },
+        { term: 'trap', meaning: 'hapsetmek' },
+        { term: 'after dark', meaning: 'hava karardıktan sonra' },
+      ],
+      tip: 'Şehir konusu ortaksa bile tez "şehirler neden sıcak"tır, "şehirler nasıl büyüdü" değil. Konu ortaklığı sizi yanıltmasın.',
+    },
+  },
+
+  {
+    id: 'irr-012',
+    type: 'irrelevant-sentence',
+    topicIds: ['sk.coherence'],
+    difficulty: 3,
+    targetSeconds: 85,
+    stem: `**(I)** Most forest trees are connected below ground by fungi that wrap around or penetrate their roots. **(II)** The fungus takes sugars from the tree and returns water and minerals that its fine threads collect from a far larger volume of soil. **(III)** Because a single fungal network may link many trees, carbon and warning signals can pass from one tree to another through it. **(IV)** Fungi have been used in traditional medicine in many parts of the world for centuries. **(V)** Seedlings growing in deep shade appear to depend on this transfer, which may explain how they survive where light alone could not sustain them.`,
+    options: [
+      { id: 'A', text: 'I' },
+      { id: 'B', text: 'II' },
+      { id: 'C', text: 'III' },
+      { id: 'D', text: 'IV' },
+      { id: 'E', text: 'V' },
+    ],
+    answer: 'D',
+    explanation: {
+      strategy:
+        'Tez (I): **orman ağaçları yer altında mantarlarla bağlıdır.** Katkılar:\n• II → alışverişin içeriği (şeker ↔ su ve mineral)\n• III → ağdan ağaca aktarım (karbon ve sinyal)\n• IV → mantarların geleneksel tıpta kullanımı (???)\n• V → aktarımın sonucu: gölgedeki fidanların hayatta kalması',
+      why:
+        '**IV** bozan cümledir. Mantarların geleneksel tıpta kullanımı KÜLTÜREL/TIBBİ bir bilgidir ve orman altı ağının işleyişiyle ilgisizdir. V\'teki "**this transfer**" ifadesi doğrudan III\'teki aktarıma gönderir; IV araya girerek bu gönderimi koparır.',
+      distractors: {
+        A: 'I tezi kurar: ağaçlar mantarlarla bağlı.',
+        B: 'II ortak yaşamın iki yönlü alışverişini açıklar.',
+        C: 'III ağın ağaçlar arası aktarımı mümkün kıldığını söyler; V buna gönderme yapar.',
+        E: 'V aktarımın gözlenen sonucunu verir ve paragrafı tezine bağlar.',
+      },
+      rule:
+        '**Gönderim testi:** "this transfer / such a process / these signals" gibi ifadeler bir önceki cümleyi arar. Aradaki cümle o aramayı boşa çıkarıyorsa bozandır.',
+      vocab: [
+        { term: 'penetrate', meaning: 'içine işlemek, nüfuz etmek' },
+        { term: 'thread', meaning: '(mantarda) iplikçik, hif' },
+        { term: 'seedling', meaning: 'fidan, yeni sürgün' },
+      ],
+      tip: 'Aynı canlıdan söz eden her cümle paragrafa ait değildir. "Mantar" geçiyor diye IV uygun hâle gelmez.',
+    },
+  },
+
+  {
+    id: 'irr-013',
+    type: 'irrelevant-sentence',
+    topicIds: ['sk.coherence'],
+    difficulty: 4,
+    targetSeconds: 90,
+    stem: `**(I)** The speed with which mRNA vaccines can be designed comes from the fact that the manufacturing process does not change when the target does. **(II)** A conventional vaccine often requires growing the pathogen itself, and a new pathogen may demand an entirely new production line. **(III)** With mRNA, only the sequence written into the molecule differs, while the chemistry used to make and package it stays the same. **(IV)** Early distribution was complicated in warm regions by the need to keep doses at very low temperatures. **(V)** This is why a candidate could be designed within days of the viral sequence being published.`,
+    options: [
+      { id: 'A', text: 'I' },
+      { id: 'B', text: 'II' },
+      { id: 'C', text: 'III' },
+      { id: 'D', text: 'IV' },
+      { id: 'E', text: 'V' },
+    ],
+    answer: 'D',
+    explanation: {
+      strategy:
+        'Tez (I): **mRNA aşıları neden bu kadar hızlı TASARLANIR?** Katkılar:\n• II → karşılaştırma: klasik aşıda üretim hattı baştan kurulur\n• III → mRNA\'da yalnızca dizi değişir, kimya aynı kalır\n• IV → soğuk zincir ve dağıtım güçlüğü (???)\n• V → sonuç: dizi yayımlandıktan günler sonra aday hazır',
+      why:
+        '**IV** bozan cümledir ve bu sorunun inceliği buradadır: soğuk zincir gerçekten mRNA aşılarıyla ilgilidir, ama paragrafın tezi DAĞITIM değil TASARIM HIZIDIR. V\'teki "**This** is why" ifadesi, hemen öncesinde hızın nedenini bekler; III o nedeni verir, IV ise araya girip konuyu lojistiğe kaydırır.',
+      distractors: {
+        A: 'I tezi açıkça kurar: hız, üretim sürecinin hedefe göre değişmemesinden gelir.',
+        B: 'II karşıt örnek vererek tezi belirginleştirir; klasik aşıda süreç her seferinde değişir.',
+        C: 'III tezin kanıtıdır ve V\'teki "This" zamirinin göndergesidir.',
+        E: 'V tezin sonucudur: tasarım günler içinde yapılabilir.',
+      },
+      rule:
+        '**En zor çeldirici, konuyla ilgili ama tezle ilgisiz olandır.** Soruyu "bu cümle aynı konudan mı bahsediyor?" diye değil, "paragrafın SORUSUNU yanıtlıyor mu?" diye sorarak çözün.',
+      vocab: [
+        { term: 'pathogen', meaning: 'hastalık yapıcı mikroorganizma' },
+        { term: 'production line', meaning: 'üretim hattı' },
+        { term: 'candidate', meaning: '(aşıda) aday formülasyon' },
+      ],
+      tip: 'Bu tipte en sık hata, "alakasız" kelimesini "konu dışı" sanmaktır. Ölçüt tezdir: aynı konunun başka bir sorusuna cevap veren cümle de atılır.',
+    },
+  },
+
+  {
+    id: 'irr-014',
+    type: 'irrelevant-sentence',
+    topicIds: ['sk.coherence'],
+    difficulty: 4,
+    targetSeconds: 90,
+    stem: `**(I)** The metal-rich nodules scattered across parts of the deep sea floor grow by only a few millimetres every million years. **(II)** Each one begins around a fragment such as a shark tooth, onto which metals dissolved in the water slowly precipitate. **(III)** The animals of the abyssal plain depend on these hard surfaces in a landscape otherwise made of soft mud, and many are found nowhere else. **(IV)** Several states have argued that the ocean floor should be treated as the common heritage of humankind rather than divided among them. **(V)** A mining machine therefore removes, in a single pass, both a mineral deposit and the habitat that formed with it over geological time.`,
+    options: [
+      { id: 'A', text: 'I' },
+      { id: 'B', text: 'II' },
+      { id: 'C', text: 'III' },
+      { id: 'D', text: 'IV' },
+      { id: 'E', text: 'V' },
+    ],
+    answer: 'D',
+    explanation: {
+      strategy:
+        'Tez (I): **nodüller son derece yavaş oluşur.** Paragraf bunu bir sonuca doğru götürüyor:\n• II → nasıl oluşurlar (çekirdek + çökelme)\n• III → üzerlerinde yaşayan canlılar, sert zemine bağımlı\n• IV → okyanus tabanının hukuki statüsü (???)\n• V → sonuç: madencilik hem yatağı hem yaşam alanını tek seferde yok eder',
+      why:
+        '**IV** bozan cümledir. Tabanın "insanlığın ortak mirası" sayılıp sayılmaması HUKUKİ/SİYASİ bir tartışmadır; paragrafın kurduğu oluşum → ekoloji → kayıp zincirine katkı yapmaz. V\'teki "therefore" bir önceki cümlelerden çıkan sonucu bildirir: I-II yavaş oluşumu, III yaşam alanını verir; IV bu çıkarıma hiçbir öncül eklemez.',
+      distractors: {
+        A: 'I ölçüyü verir ("a few millimetres every million years") ve V\'teki "over geological time" ifadesinin dayanağıdır.',
+        B: 'II oluşum mekanizmasını anlatır; I ile doğrudan bağlıdır.',
+        C: 'III yaşam alanı boyutunu ekler ve V\'teki "the habitat" ifadesinin göndergesidir.',
+        E: 'V "therefore" ile paragrafın sonucunu kurar; atılırsa paragraf bir yere varmadan biter.',
+      },
+      rule:
+        '**Sonuç cümlesi testi:** "therefore / as a result" ile başlayan cümleyi okuyun ve "bu sonuca hangi cümleler öncül veriyor?" diye sorun. Öncül vermeyen cümle bozandır.',
+      vocab: [
+        { term: 'nodule', meaning: 'yumru, nodül' },
+        { term: 'precipitate', meaning: '(kimyada) çökelmek' },
+        { term: 'abyssal plain', meaning: 'derin deniz ovası' },
+      ],
+      tip: 'Siyasi, hukuki ya da etik değerlendirme cümleleri, teknik bir süreci anlatan paragrafta çoğu zaman bozandır — konu ilgili görünse bile.',
+    },
+  },
 ];

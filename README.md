@@ -144,7 +144,7 @@ tek doğru cevap sizi %100 yapmaz.
 
 | | |
 | --- | --- |
-| Toplam | **139 özgün soru**, 12 okuma/cloze parçası, 25 konu |
+| Toplam | **145 özgün soru**, 12 okuma/cloze parçası, 25 konu |
 | Alan dağılımı | Okuma parçalarının 5'i fen, 2'si sağlık, 2'si sosyal; profilde seçtiğiniz alanın parçaları seçimde öne çıkarılır |
 | Kapsam | 11 soru tipinin hepsi; her bölümde en az bir tam deneme kadar soru |
 
@@ -164,7 +164,9 @@ npm run validate
 ```
 
 Her soruda 5 şık, geçerli cevap, tanımlı konu, parça bağı ve **her yanlış şık için gerekçe**
-bulunduğunu denetler; banka dökümünü sınavdaki soru sayılarıyla yan yana yazar. Eksik varsa
+bulunduğunu denetler; banka dökümünü sınavdaki soru sayılarıyla yan yana yazar ve **cevap
+dağılımını** tipe göre tablolar — bir soru tipinde cevaplar tek bir şıkta kümelenirse uyarır,
+çünkü böyle bir banka konuyu değil örüntüyü öğretir. Eksik varsa
 çıkış kodu 1 döner.
 
 ---

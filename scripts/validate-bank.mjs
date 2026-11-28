@@ -39,6 +39,7 @@ const ids = new Set();
 const passageIds = new Set(PASSAGES.map((p) => p.id));
 const types = Object.keys(TYPE_LABEL);
 const perType = {};
+const answerByType = {};
 const topicUse = {};
 
 for (const q of QUESTIONS) {
@@ -65,6 +66,10 @@ for (const q of QUESTIONS) {
   }
 
   if (!CHOICES.includes(q.answer)) err(`${at}: cevap "${q.answer}" geçersiz.`);
+  else {
+    answerByType[q.type] ??= {};
+    answerByType[q.type][q.answer] = (answerByType[q.type][q.answer] ?? 0) + 1;
+  }
 
   if (!Number.isInteger(q.difficulty) || q.difficulty < 1 || q.difficulty > 5)
     err(`${at}: zorluk 1–5 aralığında olmalı (şu an ${q.difficulty}).`);
@@ -126,6 +131,30 @@ for (const t of types)
   if (!diagTypes.has(t) && !(t.startsWith('translation') && [...diagTypes].some((d) => d.startsWith('translation'))))
     warn(`tanı testi: "${TYPE_LABEL[t]}" tipinden soru içermiyor.`);
 
+// Cevap dağılımı — bir tipte cevaplar belirli şıklarda kümelenirse öğrenci
+// konuyu değil örüntüyü öğrenir. "Hep son şık" alışkanlığı sınavda pahalıya gelir.
+// Gerçek sınavda da bazı şıklar belirli tiplerde neredeyse hiç cevap olmaz:
+// bozan cümle sorusunda I. cümle tezi kurduğu için A şıkkı doğal olarak çok seyrektir.
+const RARE_BY_DESIGN = { 'irrelevant-sentence': ['A'] };
+const distRows = [];
+for (const t of types) {
+  const counts = answerByType[t] ?? {};
+  const total = CHOICES.reduce((n, c) => n + (counts[c] ?? 0), 0);
+  if (total === 0) continue;
+  distRows.push([t, counts, total]);
+  if (total < 6) continue;
+  const top = CHOICES.reduce((best, c) => ((counts[c] ?? 0) > (counts[best] ?? 0) ? c : best), 'A');
+  const share = (counts[top] ?? 0) / total;
+  if (share > 0.5)
+    warn(
+      `"${TYPE_LABEL[t]}": cevapların %${Math.round(share * 100)}'i ${top} şıkkı (${counts[top]}/${total}). Örüntü öğretiyor, dağıtın.`,
+    );
+  const expectedRare = RARE_BY_DESIGN[t] ?? [];
+  const unused = CHOICES.filter((c) => !counts[c] && !expectedRare.includes(c));
+  if (total >= 10 && unused.length > 0)
+    warn(`"${TYPE_LABEL[t]}": ${total} soruda ${unused.join(', ')} şıkkı hiç cevap olmamış.`);
+}
+
 // Kapsama
 for (const t of LEAF_TOPICS) if (!topicUse[t.id]) warn(`konu "${t.name}": bankada hiç sorusu yok.`);
 
@@ -137,6 +166,13 @@ console.log('-'.repeat(50));
 for (const t of types)
   console.log(`${pad(TYPE_LABEL[t], 34)}${pad(perType[t] ?? 0, 8)}${TYPE_COUNT[t] ?? 0}`);
 console.log('-'.repeat(50));
+
+console.log(`
+${pad('Cevap dağılımı', 34)}${CHOICES.map((c) => pad(c, 5)).join('')}`);
+console.log('-'.repeat(60));
+for (const [t, counts] of distRows)
+  console.log(`${pad(TYPE_LABEL[t], 34)}${CHOICES.map((c) => pad(counts[c] ?? '·', 5)).join('')}`);
+console.log('-'.repeat(60));
 
 if (warnings.length > 0) {
   console.log(`\n${warnings.length} uyarı:`);
